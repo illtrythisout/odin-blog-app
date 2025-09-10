@@ -9,6 +9,9 @@ const app = express();
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 
+const indexRouter = require('./routes/indexRouter');
+app.use('/', indexRouter);
+
 // To handle errors
 // Every thrown error in the application or the previous middleware function calling `next` with an error as an argument will eventually go to this middleware function
 app.use((err, req, res, next) => {
